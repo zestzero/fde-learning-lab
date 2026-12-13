@@ -21,19 +21,23 @@ Started: 2026-12-04 (Asia/Bangkok). **Week 1 is in progress; 0/12 weeks complete
 
 ## Week 1 checklist
 
+Ordered to match [learning/01-llm-fundamentals/README.md](learning/01-llm-fundamentals/README.md). Older checked work still counts when the session log shows the evidence; do not invent new completed items.
+
 - [x] Reference curriculum recovered; runnable lab and tests supplied.
-- [x] Personally run setup, health check and extraction request.
-- [x] Before running tests, predict each outcome: a missing fact produces `null` with a 200 response; an invalid value (for example, `Priority: urgent`) returns 422; duplicate known fields (for example, two `Owner` lines) are ambiguous and return 422. Explain why missing information is accepted but invalid or conflicting information is rejected.
-- [x] Add three labelled synthetic cases and explain expected results.
-- [ ] Compare baseline with live structured output on the same labelled synthetic cases. The baseline only parses labelled lines; live structured output can extract facts from prose. Record expected and actual fields and note that baseline output is not ground truth for free prose. If credentials or budget are unavailable, write "blocked" and why. Record the comparison or blocker in the Week 1 session log below.
-- [x] Explain in your own words that schema validity means the output has the required shape and allowed values, while factual accuracy means its claims match the source text. Add this explanation to the Week 1 session log below.
-- [ ] Record one customer problem hypothesis and a baseline measurement plan.
+- [ ] **01 Concepts:** Explain API character limit vs model context window, and why live comparison needs three repeats with a stated sample size. Record in the session log.
+- [x] **02 Schema and trust:** Explain in your own words that schema validity means the output has the required shape and allowed values, while factual accuracy means its claims match the source text. Add this explanation to the Week 1 session log below.
+- [ ] **02 Schema and trust:** After printing `ChangeRequest.model_json_schema()`, record required keys vs nullability, what blocks `"urgent"`, and that duplicates are rejected outside the schema.
+- [x] **03 Baseline lab:** Personally run setup, health check and extraction request.
+- [x] **03 Baseline lab:** Predict then observe: missing fact → `null` with 200; invalid value (for example `Priority: urgent`) → 422; duplicate known fields → 422. Explain why missing information is accepted but invalid or conflicting information is rejected.
+- [x] **03 Baseline lab:** Add three labelled synthetic cases and explain expected results.
+- [ ] **04 Semantic comparison:** Dual-label seed cases (baseline vs semantic). Compare baseline with live structured output on the same cases, or write "blocked" and why. Baseline output is not ground truth for free prose. Record in the session log.
+- [ ] **05 Discovery:** Record one customer problem hypothesis and a baseline measurement plan.
 
 ## Session log
 
 
 | Date       | Work                                          | Evidence                                                                                                                                                                                                                                                                                                                                                                                                                                           | Next action                                                                                                                |
-| ---------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| ---------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | 2026-12-04 | Learning lab initialized by assistant         | Tests, CI and setup in repository                                                                                                                                                                                                                                                                                                                                                                                                                  | Learner: run the first 30-minute lesson below                                                                              |
 | 2026-12-05 | Explain schema validity and factual accuracy. | **Schema validity** means an extraction matches the required structure and constraints: the expected fields are present, types and allowed values are correct, and missing facts use `null`.<br>**Factual accuracy** means each extracted value is supported by the input. A response can be schema-valid but factually wrong—for example, it may return `"owner": "platform"` in the right format even though the request never named that owner. | Learner: continue on learning Tokens, context limits, sampling, structured outputs; inspect Pydantic-generated JSON schema |
 
